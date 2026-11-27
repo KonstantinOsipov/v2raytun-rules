@@ -1,7 +1,7 @@
 {
   "domainStrategy": "IPIfNonMatch",
   "domainMatcher": "hybrid",
-  "name": "RU Direct & AI/Media Tunnel",
+  "name": "RU & Telegram Direct, AI/Media Tunnel",
   "balancers": [],
   "rules": [
     {
@@ -39,8 +39,9 @@
     },
     {
       "type": "field",
-      "__name__": "Direct Russian Domains & Services",
+      "__name__": "Direct Telegram & Russian Domains",
       "domain": [
+        "geosite:telegram",
         "geosite:ru",
         "geosite:category-gov-ru",
         "geosite:yandex",
@@ -64,8 +65,9 @@
     },
     {
       "type": "field",
-      "__name__": "Direct Russian IPs",
+      "__name__": "Direct Telegram & Russian IPs",
       "ip": [
+        "geoip:telegram",
         "geoip:ru"
       ],
       "outboundTag": "direct"
