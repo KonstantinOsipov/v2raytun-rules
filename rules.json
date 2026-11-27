@@ -1,0 +1,74 @@
+{
+  "domainStrategy": "IPIfNonMatch",
+  "domainMatcher": "hybrid",
+  "name": "RU Direct & AI/Media Tunnel",
+  "balancers": [],
+  "rules": [
+    {
+      "type": "field",
+      "__name__": "Direct Private IPs",
+      "ip": [
+        "geoip:private"
+      ],
+      "outboundTag": "direct"
+    },
+    {
+      "type": "field",
+      "__name__": "Direct Private Domains",
+      "domain": [
+        "geosite:private"
+      ],
+      "outboundTag": "direct"
+    },
+    {
+      "type": "field",
+      "__name__": "Proxy Foreign Media & AI",
+      "domain": [
+        "geosite:youtube",
+        "geosite:instagram",
+        "geosite:openai",
+        "geosite:anthropic",
+        "geosite:google-gemini",
+        "domain:chatgpt.com",
+        "domain:claude.ai",
+        "domain:perplexity.ai",
+        "domain:midjourney.com",
+        "domain:://microsoft.com"
+      ],
+      "outboundTag": "proxy"
+    },
+    {
+      "type": "field",
+      "__name__": "Direct Russian Domains & Services",
+      "domain": [
+        "geosite:ru",
+        "geosite:category-gov-ru",
+        "geosite:yandex",
+        "geosite:vk",
+        "geosite:mailru",
+        "regexp:.*\\.ru$",
+        "regexp:.*\\.su$",
+        "regexp:.*\\.xn--p1ai$",
+        "domain:gosuslugi.ru",
+        "domain:nalog.gov.ru",
+        "domain:ozon.ru",
+        "domain:wildberries.ru",
+        "domain:wb.ru",
+        "domain:avito.ru",
+        "domain:sberbank.ru",
+        "domain:tbank.ru",
+        "domain:alfabank.ru",
+        "domain:vtb.ru"
+      ],
+      "outboundTag": "direct"
+    },
+    {
+      "type": "field",
+      "__name__": "Direct Russian IPs",
+      "ip": [
+        "geoip:ru"
+      ],
+      "outboundTag": "direct"
+    }
+  ]
+}
